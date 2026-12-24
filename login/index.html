@@ -19,7 +19,7 @@
 <footer class="foot"><div class="w"><div><b>آکادمی آموزشی امیر استخری</b> · آموزش کار، تحصیل و کسب‌وکار در کانادا<br>آکادمی آموزشی امیر استخری یک مجموعهٔ آموزشی خصوصی است، نه مدرسه، کالج یا دانشگاه رسمی، و مدرک رسمی صادر نمی‌کند.<br>این آکادمی خدمات مهاجرتی، حقوقی، مالیاتی، حسابداری یا مشاورهٔ سرمایه‌گذاری ارائه نمی‌دهد و شغل یا نتیجه‌ای را تضمین نمی‌کند.</div><div><a href="../legal/">قوانین و حریم خصوصی (پیش‌نویس)</a> · <a href="../contact/">پشتیبانی</a> · <a class="ltr" dir="ltr" href="mailto:amir.estakhri.2026@gmail.com">amir.estakhri.2026@gmail.com</a> · <a href="#" data-cookie-settings>تنظیمات کوکی</a></div></div></footer>
 <script>
 (async()=>{const {sb,$,$$,err,ROOT}=C;let mode='in';const q=new URLSearchParams(location.search);
-const next=q.get('next')||ROOT+'dashboard/';
+let next=ROOT+'dashboard/';try{const n=new URL(q.get('next')||next,location.href);if(n.origin===location.origin&&/^https?:$/.test(n.protocol))next=n.href;}catch{}
 const set=m=>{mode=m;$$('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===m));$('#pwb').hidden=m==='fg';
  $('#go').textContent={in:'ورود',up:'ساخت حساب',fg:'ارسال لینک تغییر رمز'}[m];$('#pw').autocomplete=m==='up'?'new-password':'current-password';$('#msg').className='';$('#msg').textContent='';};
 $$('[data-t]').forEach(b=>b.onclick=()=>set(b.dataset.t));
@@ -30,7 +30,7 @@ $('#f').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=
  if(mode==='in'){r=await sb.auth.signInWithPassword({email:em,password:pw});if(!r.error){location.href=next;return;}}
  else if(mode==='up'){if(pw.length<8){m.className='msg er';m.textContent='رمز عبور باید دست‌کم ۸ حرف باشد.';return;}
   r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:ROOT+'login/'}});
-  if(r.error&&/invite_only|database error|saving new user/i.test(r.error.message||'')){m.className='msg er';m.textContent='ثبت‌نام در نسخهٔ آزمایشی (بتا) فقط با دعوت است. اگر دعوت گرفته‌اید، همان ایمیلی را بنویسید که به ما داده‌اید.';return;}
+  if(r.error&&/invite_only|database error|saving new user/i.test(r.error.message||'')){m.className='msg er';m.textContent='برای ساخت حساب، فرم مشاورهٔ رایگان را پر کنید: ';const k=document.createElement('a');k.href=ROOT+'consult/';k.textContent='درخواست مشاورهٔ رایگان';m.append(k);return;}
   if(!r.error){m.className='msg ok';m.textContent=r.data.session?'حساب ساخته شد.':'حساب ساخته شد. لینک تأیید به ایمیل شما فرستاده شد؛ آن را باز کنید و بعد وارد شوید (پوشهٔ Spam را هم ببینید).';if(r.data.session)location.href=next;return;}}
  else{r=await sb.auth.resetPasswordForEmail(em,{redirectTo:ROOT+'login/?reset=1'});if(!r.error){m.className='msg ok';m.textContent='اگر حسابی با این ایمیل باشد، لینک تغییر رمز فرستاده شد.';return;}}
  m.className='msg er';m.textContent=err(r.error);};
