@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support | Amir Estakhri Academy</title><meta name="description" content="Contact the Amir Estakhri Academy support team.">
+
+<link rel="stylesheet" href="../../assets/club.css">
+<script src="../../assets/supabase-2.120.0.js"></script><script src="../../assets/club.js"></script>
+<script src="../../assets/consent.js" data-ga="GTM-W5NKZVNZ" data-root="../../"></script>
+</head><body>
+
+<header class="top"><div class="w"><a class="brand" href="../../en/"><b>Amir Estakhri Academy</b><small>Learning about work, study and business in Canada</small></a><nav class="nav"><a href="../../en/">Membership</a><a href="../../en/contact/" aria-current=page>Support</a><a href="../../en/legal/">Terms</a><a href="../../dashboard/" data-auth="in" hidden>My dashboard</a><a href="../../login/" data-auth="out" class="cta">Member login</a><a href="../../" lang="fa">فارسی</a></nav></div></header>
+<main id="main"><section class="band"><div class="w" style="max-width:760px"><p class="kick">Support</p><h1>Contact academy support</h1>
+<p class="lead">Questions about membership, access, renewal, refunds or partnerships: send the form below.</p>
+<p id="se" class="note" hidden>Support email: <a href="#"></a></p>
+<form id="sp" class="card" novalidate><div class="row"><div><label for="sp-nm">Name</label><input id="sp-nm" name="nm" required minlength="2" maxlength="120" autocomplete="name"></div>
+<div><label for="sp-em">Email</label><input id="sp-em" name="em" type="email" required maxlength="200" autocomplete="email"></div></div>
+<label for="sp-tp">Topic</label><select id="sp-tp" name="tp"><option value="membership">Membership</option><option value="access">Sign-in and access</option><option value="renewal">Renewal</option><option value="payment">Payment</option><option value="refund">Refund</option><option value="partnership">Partnership or interview</option><option value="other">Other</option></select>
+<label for="sp-ms">Message</label><textarea id="sp-ms" name="ms" required minlength="5" maxlength="4000"></textarea>
+<button class="btn" type="submit" style="margin-top:14px">Send message</button><div id="sp-msg" role="status"></div></form>
+<p class="note">We use this information only to answer your message. <a href="../legal/#privacy">Privacy</a></p></div></section></main>
+<footer class="foot"><div class="w"><div><b>Amir Estakhri Academy</b> · Learning about work, study and business in Canada<br>Amir Estakhri Academy is a private learning platform, not an accredited school, college or university, and it issues no official credentials.<br>The academy does not provide immigration, legal, tax, accounting or regulated investment advice, and guarantees no job or outcome.</div><div><a href="../../en/legal/">Terms and privacy (draft)</a> · <a href="../../en/contact/">Support</a> · <a href="#" data-cookie-settings>Cookie settings</a></div></div></footer>
+<script>
+(async()=>{const {sb,$,user,lang}=C;const L=lang;const u=await user();const f=$('#sp');if(u){f.em.value=u.email;}
+f.onsubmit=async e=>{e.preventDefault();const m=$('#sp-msg'),b=f.querySelector('button');b.disabled=true;
+ const row={name:f.nm.value.trim(),email:f.em.value.trim(),topic:f.tp.value,message:f.ms.value.trim(),lang:L};if(u)row.user_id=u.id;
+ const {error}=await sb.from('club_support').insert(row);b.disabled=false;
+ if(error){m.className='msg er';m.textContent=(L==='en'?'Not sent: please check every field.':'ارسال نشد: همهٔ بخش‌ها را بررسی کنید.');return;}
+ f.reset();if(u)f.em.value=u.email;m.className='msg ok';m.textContent=L==='en'?'Message received. We reply by email, usually within two working days.':'پیام شما رسید. معمولاً ظرف دو روز کاری با ایمیل پاسخ می‌دهیم.';};
+const {data:st}=await sb.from('club_settings').select('support_email').eq('id',1).maybeSingle();
+if(st&&st.support_email){$('#se').hidden=false;$('#se a').textContent=st.support_email;$('#se a').href='mailto:'+st.support_email;}
+})();</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پشتیبانی | آکادمی آموزشی امیر استخری</title><meta name="description" content="تماس با پشتیبانی آکادمی آموزشی امیر استخری.">
+
+<link rel="stylesheet" href="../assets/club.css">
+<script src="../assets/supabase-2.120.0.js"></script><script src="../assets/club.js"></script>
+<script src="../assets/consent.js" data-ga="GTM-W5NKZVNZ" data-root="../"></script>
+</head><body>
+
+<header class="top"><div class="w"><a class="brand" href="../"><b>آکادمی آموزشی امیر استخری</b><small>آموزش کار، تحصیل و کسب‌وکار در کانادا</small></a><nav class="nav"><a href="../">عضویت</a><a href="../contact/" aria-current=page>پشتیبانی</a><a href="../legal/">قوانین</a><a href="../dashboard/" data-auth="in" hidden>داشبورد من</a><a href="#" id="signout" data-auth="in" hidden>خروج</a><a href="../login/" data-auth="out" class="cta">ورود اعضا</a><a href="../en/" lang="en">EN</a></nav></div></header>
+<main id="main"><section class="band"><div class="w" style="max-width:760px"><p class="kick">پشتیبانی</p><h1>تماس با پشتیبانی آکادمی</h1>
+<p class="lead">برای سؤال دربارهٔ عضویت، دسترسی، تمدید، بازپرداخت یا همکاری، فرم زیر را بفرستید.</p>
+<p id="se" class="note" hidden>ایمیل پشتیبانی: <a class="ltr" href="#"></a></p>
+<form id="sp" class="card" novalidate><div class="row"><div><label for="sp-nm">نام</label><input id="sp-nm" name="nm" required minlength="2" maxlength="120" autocomplete="name"></div>
+<div><label for="sp-em">ایمیل</label><input id="sp-em" name="em" type="email" required maxlength="200" dir="ltr" autocomplete="email"></div></div>
+<label for="sp-tp">موضوع</label><select id="sp-tp" name="tp"><option value="membership">عضویت</option><option value="access">ورود و دسترسی</option><option value="renewal">تمدید</option><option value="payment">پرداخت</option><option value="refund">بازپرداخت</option><option value="partnership">همکاری و مصاحبه</option><option value="other">موضوع دیگر</option></select>
+<label for="sp-ms">پیام</label><textarea id="sp-ms" name="ms" required minlength="5" maxlength="4000"></textarea>
+<button class="btn" type="submit" style="margin-top:14px">ارسال پیام</button><div id="sp-msg" role="status"></div></form>
+<p class="note">اطلاعات این فرم فقط برای پاسخ به پیام شما استفاده می‌شود. <a href="../legal/#privacy">حریم خصوصی</a></p></div></section></main>
+<footer class="foot"><div class="w"><div><b>آکادمی آموزشی امیر استخری</b> · آموزش کار، تحصیل و کسب‌وکار در کانادا<br>آکادمی آموزشی امیر استخری یک مجموعهٔ آموزشی خصوصی است، نه مدرسه، کالج یا دانشگاه رسمی، و مدرک رسمی صادر نمی‌کند.<br>این آکادمی خدمات مهاجرتی، حقوقی، مالیاتی، حسابداری یا مشاورهٔ سرمایه‌گذاری ارائه نمی‌دهد و شغل یا نتیجه‌ای را تضمین نمی‌کند.</div><div><a href="../legal/">قوانین و حریم خصوصی (پیش‌نویس)</a> · <a href="../contact/">پشتیبانی</a> · <a href="#" data-cookie-settings>تنظیمات کوکی</a></div></div></footer>
+<script>
+(async()=>{const {sb,$,user,lang}=C;const L=lang;const u=await user();const f=$('#sp');if(u){f.em.value=u.email;}
+f.onsubmit=async e=>{e.preventDefault();const m=$('#sp-msg'),b=f.querySelector('button');b.disabled=true;
+ const row={name:f.nm.value.trim(),email:f.em.value.trim(),topic:f.tp.value,message:f.ms.value.trim(),lang:L};if(u)row.user_id=u.id;
+ const {error}=await sb.from('club_support').insert(row);b.disabled=false;
+ if(error){m.className='msg er';m.textContent=(L==='en'?'Not sent: please check every field.':'ارسال نشد: همهٔ بخش‌ها را بررسی کنید.');return;}
+ f.reset();if(u)f.em.value=u.email;m.className='msg ok';m.textContent=L==='en'?'Message received. We reply by email, usually within two working days.':'پیام شما رسید. معمولاً ظرف دو روز کاری با ایمیل پاسخ می‌دهیم.';};
+const {data:st}=await sb.from('club_settings').select('support_email').eq('id',1).maybeSingle();
+if(st&&st.support_email){$('#se').hidden=false;$('#se a').textContent=st.support_email;$('#se a').href='mailto:'+st.support_email;}
+})();</script>
+</body></html>

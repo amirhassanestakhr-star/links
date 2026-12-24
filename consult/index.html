@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درخواست مشاورهٔ رایگان | آکادمی آموزشی امیر استخری</title><meta name="description" content="فرم درخواست مشاورهٔ رایگان: شناخت فرصت‌های کار، تحصیل یا کسب‌وکار در کانادا.">
+
+<link rel="stylesheet" href="../assets/club.css">
+<script src="../assets/supabase-2.120.0.js"></script><script src="../assets/club.js"></script>
+<script src="../assets/consent.js" data-ga="GTM-W5NKZVNZ" data-root="../"></script>
+</head><body>
+
+<header class="top"><div class="w"><a class="brand" href="../"><b>آکادمی آموزشی امیر استخری</b><small>آموزش کار، تحصیل و کسب‌وکار در کانادا</small></a><nav class="nav"><a href="../">عضویت</a><a href="../contact/">پشتیبانی</a><a href="../legal/">قوانین</a><a href="../dashboard/" data-auth="in" hidden>داشبورد من</a><a href="#" id="signout" data-auth="in" hidden>خروج</a><a href="../login/" data-auth="out" class="cta">ورود اعضا</a><a href="../en/" lang="en">EN</a></nav></div></header>
+<main id="main"><section class="band"><div class="w" style="max-width:760px"><p class="kick">مشاورهٔ رایگان</p><h1>درخواست مشاورهٔ رایگان</h1>
+<p class="lead">این فرم را پر کنید. شرایطتان را می‌خوانیم و برای هماهنگی جلسه با شما تماس می‌گیریم. موضوع مشاوره: شناخت توانایی‌ها و فرصت‌های کار، تحصیل یا کسب‌وکار در کانادا. این مشاوره مهاجرتی نیست.</p>
+<style>
+#consult h2{margin:22px 0 10px;font-size:18px;color:var(--gd2)}#consult h2:first-child{margin-top:4px}
+#consult p{margin:0 0 14px}#consult label{display:block;margin-bottom:4px;font-weight:700}
+#consult .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){#consult .two{grid-template-columns:1fr;gap:0}}
+#consult .hint{display:block;margin-bottom:6px;font-size:14px;opacity:.8}
+#consult .err{display:block;color:var(--er);font-size:14px}
+#consult [aria-invalid=true]{border-color:var(--er)}
+#consult fieldset{border:0;margin:0 0 18px;padding:0}#consult legend{padding:0;margin-bottom:8px;font-weight:700}
+#consult .chips{display:flex;flex-wrap:wrap;gap:8px}
+#consult .chips label{position:relative;margin:0;font-weight:400}
+#consult .chips input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+#consult .chips span{display:block;padding:9px 16px;border:1px solid var(--gd);border-radius:22px}
+#consult .chips input:checked+span{background:var(--gd);color:var(--fg);font-weight:700}
+#consult .chips input:focus-visible+span{outline:2px solid var(--gd2);outline-offset:2px}
+#consult .ok{display:flex;gap:12px;font-weight:400}
+#consult .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cf-result{margin:14px 0}#cf-result:empty{margin:0}
+</style>
+<form id="consult" class="card" novalidate>
+<h2>راه تماس</h2>
+<div class="two">
+<p><label for="first_name">نام</label><input id="first_name" required maxlength="60" autocomplete="given-name"><span class="err" id="first_name-e"></span></p>
+<p><label for="last_name">نام خانوادگی</label><input id="last_name" required maxlength="60" autocomplete="family-name"><span class="err" id="last_name-e"></span></p>
+</div>
+<p><label for="email">ایمیل</label><input id="email" required type="email" dir="ltr" maxlength="200" autocomplete="email"><span class="err" id="email-e"></span></p>
+<p><label for="phone">شمارهٔ تماسی که واتساپ و تلگرام دارد</label><span class="hint">با کد کشور بنویسید.</span><input id="phone" required type="tel" dir="ltr" maxlength="25" autocomplete="tel" placeholder="+98 912 000 0000"><span class="err" id="phone-e"></span></p>
+<h2>شرایط شما</h2>
+<div class="two">
+<p><label for="age">سن</label><input id="age" required inputmode="numeric" dir="ltr" maxlength="3" autocomplete="off"><span class="err" id="age-e"></span></p>
+<p><label for="children">تعداد فرزند</label><input id="children" required inputmode="numeric" dir="ltr" maxlength="2" placeholder="0" autocomplete="off"><span class="err" id="children-e"></span></p>
+</div>
+<fieldset><legend>وضعیت تأهل</legend><div class="chips">
+<label><input type="radio" name="marital" id="marital" value="single"><span>مجرد</span></label>
+<label><input type="radio" name="marital" value="married"><span>متأهل</span></label>
+<label><input type="radio" name="marital" value="other"><span>سایر</span></label>
+</div><span class="err" id="marital-e"></span></fieldset>
+<p><label for="experience">شغل و سابقهٔ کار</label><span class="hint">چه کاری کرده‌اید و چند سال؟</span><textarea id="experience" rows="3" required maxlength="1500"></textarea><span class="err" id="experience-e"></span></p>
+<p><label for="situation">شرایط فعلی</label><span class="hint">کشور و شهر، مدرک تحصیلی، سطح زبان و هر چیزی که دانستنش لازم است.</span><textarea id="situation" rows="4" required maxlength="2000"></textarea><span class="err" id="situation-e"></span></p>
+<h2>هدف شما</h2>
+<fieldset><legend>دربارهٔ کدام می‌خواهید صحبت کنیم؟</legend><div class="chips">
+<label><input type="radio" name="goal" id="goal" value="work"><span>کار</span></label>
+<label><input type="radio" name="goal" value="study"><span>تحصیل</span></label>
+<label><input type="radio" name="goal" value="business"><span>کسب‌وکار</span></label>
+<label><input type="radio" name="goal" value="unsure"><span>هنوز مطمئن نیستم</span></label>
+</div><span class="err" id="goal-e"></span></fieldset>
+<p><label for="request">هدف و توضیحات</label><span class="hint">می‌خواهید به چه چیزی برسید و چه سؤالی دارید؟</span><textarea id="request" rows="4" required maxlength="2000"></textarea><span class="err" id="request-e"></span></p>
+<p class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></p>
+<p><label class="ok" for="consent"><input type="checkbox" id="consent" required><span>موافقم که امیر استخری این اطلاعات را نگه دارد و برای مشاورهٔ رایگان و معرفی خدماتش با ایمیل، تلفن، واتساپ یا تلگرام با من تماس بگیرد.</span></label><span class="err" id="consent-e"></span></p>
+<p class="note">شمارهٔ پاسپورت، کارت ملی یا اطلاعات بانکی ننویسید. نوشته‌های شما در پایگاه دادهٔ خصوصی می‌ماند و منتشر یا فروخته نمی‌شود. برای حذف آن، همین فرم را دوباره بفرستید و در توضیحات بنویسید «حذف».</p>
+<button class="btn" type="submit" id="send">ارسال درخواست مشاوره</button>
+</form>
+<p id="cf-result" role="status" tabindex="-1"></p>
+<p class="note">می‌خواهید قبل از جلسه شرایطتان را ببینید؟ <a href="../analyzer/">آنالیزگر کار و تحصیل (فقط با دسترسی)</a> · <a href="../legal/#privacy">حریم خصوصی</a></p></div></section></main>
+<footer class="foot"><div class="w"><div><b>آکادمی آموزشی امیر استخری</b> · آموزش کار، تحصیل و کسب‌وکار در کانادا<br>آکادمی آموزشی امیر استخری یک مجموعهٔ آموزشی خصوصی است، نه مدرسه، کالج یا دانشگاه رسمی، و مدرک رسمی صادر نمی‌کند.<br>این آکادمی خدمات مهاجرتی، حقوقی، مالیاتی، حسابداری یا مشاورهٔ سرمایه‌گذاری ارائه نمی‌دهد و شغل یا نتیجه‌ای را تضمین نمی‌کند.</div><div><a href="../legal/">قوانین و حریم خصوصی (پیش‌نویس)</a> · <a href="../contact/">پشتیبانی</a> · <a href="#" data-cookie-settings>تنظیمات کوکی</a></div></div></footer>
+<script>
+(()=>{const API="https://lcgdbwjvpyjrhfhwkbgs.supabase.co/rest/v1/links_consult_requests",KEY="sb_publishable_FGnUQ5YhtHX97mZSk3D3vQ_miHDsp15",$=id=>document.getElementById(id),form=$("consult");
+const digits=s=>s.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const phone=()=>digits($("phone").value).replace(/[\s().-]/g,"").replace(/^00/,"+"),len=id=>$(id).value.trim().length,whole=id=>{const s=digits($(id).value.trim());return /^[0-9]+$/.test(s)?+s:-1;},choice=n=>(form.querySelector(`[name=${n}]:checked`)||{}).value;
+const checks={
+ first_name:()=>len("first_name")>=2||"نام را بنویسید.",
+ last_name:()=>len("last_name")>=2||"نام خانوادگی را بنویسید.",
+ email:()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())||"ایمیل کامل نیست. نمونه: name@gmail.com",
+ phone:()=>/^\+?[0-9]{8,15}$/.test(phone())||"شماره را با کد کشور بنویسید. نمونه: ‎+989120000000",
+ age:()=>whole("age")>=18&&whole("age")<=99||"سن را با عدد بنویسید (۱۸ سال به بالا).",
+ children:()=>whole("children")>=0&&whole("children")<=20||"تعداد را با عدد بنویسید. اگر فرزند ندارید، ۰ بنویسید.",
+ marital:()=>!!choice("marital")||"یک گزینه را انتخاب کنید.",
+ experience:()=>len("experience")>=2||"شغل و سابقهٔ کار را بنویسید. اگر سابقه ندارید، همین را بنویسید.",
+ situation:()=>len("situation")>=2||"شرایط فعلی خود را بنویسید.",
+ goal:()=>!!choice("goal")||"یک گزینه را انتخاب کنید.",
+ request:()=>len("request")>=2||"هدف و توضیحات را بنویسید.",
+ consent:()=>$("consent").checked||"برای تماس با شما، این موافقت لازم است."};
+const check=id=>{const m=checks[id](),good=m===true;$(id).setAttribute("aria-invalid",!good);$(id+"-e").textContent=good?"":m;return good;};
+for(const id in checks)(id==="goal"||id==="marital"?$(id).closest("fieldset"):$(id)).addEventListener("input",()=>$(id).getAttribute("aria-invalid")==="true"&&check(id));
+const tell=(t,cls)=>{const r=$("cf-result");r.className="msg "+(cls||"");r.textContent=t;};
+const done=()=>{form.reset();form.hidden=true;tell("درخواست شما ثبت شد. شرایطتان را می‌خوانیم و به شما اطلاع می‌دهیم. لینک جلسه برایتان ارسال می‌شود.","ok");$("cf-result").focus();};
+form.addEventListener("submit",async ev=>{ev.preventDefault();tell("");
+ const bad=Object.keys(checks).filter(id=>!check(id));if(bad.length)return $(bad[0]).focus();
+ if($("website").value)return done();
+ $("send").disabled=true;
+ try{const v=id=>$(id).value.trim();
+  const res=await fetch(API,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
+   body:JSON.stringify({first_name:v("first_name"),last_name:v("last_name"),email:v("email"),phone:phone(),age:whole("age"),children:whole("children"),marital:choice("marital"),experience:v("experience"),situation:v("situation"),goal:choice("goal"),request:v("request"),lang:"fa",consent:true})});
+  if(res.ok)done();
+  else if((await res.text()).includes("too_many_requests"))tell("درخواست‌های زیادی ثبت شده است. لطفاً فردا دوباره امتحان کنید.","er");
+  else throw 0;
+ }catch(e){tell("ارسال نشد و نوشته‌هایتان سر جایش است. دوباره امتحان کنید یا در اینستاگرام به ‎@amirestakhricanada پیام بدهید.","er");}
+ $("send").disabled=false;});
+})();</script>
+</body></html>

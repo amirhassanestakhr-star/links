@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داشبورد عضو | آکادمی آموزشی امیر استخری</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/club.css">
+<script src="../assets/supabase-2.120.0.js"></script><script src="../assets/club.js"></script>
+<script src="../assets/consent.js" data-ga="GTM-W5NKZVNZ" data-root="../"></script>
+</head><body>
+
+<header class="top"><div class="w"><a class="brand" href="../"><b>آکادمی آموزشی امیر استخری</b><small>آموزش کار، تحصیل و کسب‌وکار در کانادا</small></a><nav class="nav"><a href="../">عضویت</a><a href="../contact/">پشتیبانی</a><a href="../legal/">قوانین</a><a href="../dashboard/" data-auth="in" hidden>داشبورد من</a><a href="#" id="signout" data-auth="in" hidden>خروج</a><a href="../login/" data-auth="out" class="cta">ورود اعضا</a><a href="../en/" lang="en">EN</a></nav></div></header>
+<main id="main"><section class="band"><div class="w" id="root"><p class="note">در حال بارگذاری…</p></div></section></main>
+<footer class="foot"><div class="w"><div><b>آکادمی آموزشی امیر استخری</b> · آموزش کار، تحصیل و کسب‌وکار در کانادا<br>آکادمی آموزشی امیر استخری یک مجموعهٔ آموزشی خصوصی است، نه مدرسه، کالج یا دانشگاه رسمی، و مدرک رسمی صادر نمی‌کند.<br>این آکادمی خدمات مهاجرتی، حقوقی، مالیاتی، حسابداری یا مشاورهٔ سرمایه‌گذاری ارائه نمی‌دهد و شغل یا نتیجه‌ای را تضمین نمی‌کند.</div><div><a href="../legal/">قوانین و حریم خصوصی (پیش‌نویس)</a> · <a href="../contact/">پشتیبانی</a> · <a href="#" data-cookie-settings>تنظیمات کوکی</a></div></div></footer>
+<script>
+(async()=>{const {sb,$,esc,money,dBoth,dFa,today,KIND,LEVEL,requireUser,isAdmin,myLevel,ROOT,err}=C;
+const u=await requireUser();if(!u)return;
+const [lvl,admin,{data:myBook},{data:ms},{data:items},{data:sup}]=await Promise.all([myLevel(),isAdmin(),sb.rpc('club_my_book'),
+ sb.from('club_memberships').select('*').order('starts_on',{ascending:false}),
+ sb.from('club_content').select('id,kind,min_level,title_fa,summary_fa,published_on,file_path').order('published_on',{ascending:false}),
+ sb.from('club_support').select('created_at,topic,status').order('created_at',{ascending:false}).limit(10)]);
+const t=today();const act=(ms||[]).filter(m=>m.status==='active'&&m.starts_on<=t&&m.expires_on>t).sort((a,b)=>b.expires_on.localeCompare(a.expires_on));
+const cur=act[0];const last=(ms||[])[0];
+const days=cur?Math.round((new Date(cur.expires_on+'T12:00:00')-new Date(t+'T12:00:00'))/864e5):0;
+let state,stCls;if(cur){state='فعال';stCls='';}else if(last&&last.expires_on<=t){state='منقضی شده';stCls='ex';}else if(last&&last.status!=='active'){state=last.status==='suspended'?'معلق':'بازپرداخت‌شده';stCls='su';}else{state='بدون عضویت';stCls='su';}
+const renew=(!cur||days<=30)?'<div class="msg in"><b>'+(cur?'عضویت شما '+C.fa(days)+' روز دیگر تمام می‌شود.':(last?'عضویت شما تمام شده است و محتوای ویژه بسته است.':'هنوز عضویت فعالی ندارید.'))+'</b> برای '+(last?'تمدید':'عضویت')+' <a href="'+ROOT+'#request">درخواست بدهید</a>؛ سابقهٔ شما محفوظ است.</div>':'';
+const stat=(k,v,c)=>'<div class="stat"><div class="k">'+k+'</div><div class="v '+(c||'')+'">'+v+'</div></div>';
+const kinds=['job_update','opportunity','report','case_study','interview','newsletter','toolkit','book','session','executive'];
+const books=(items||[]).filter(i=>i.kind==='book');const proPick=lvl===2&&!admin;
+const canOpen=i=>admin||(lvl>=i.min_level&&(i.kind!=='book'||lvl>=3||i.id===myBook));
+const lockTxt=i=>(proPick&&i.kind==='book')?(myBook?'فقط «کتاب» انتخابی شما باز است':'برای باز شدن، در بخش «انتخاب «کتاب»» انتخاب کنید'):'ویژهٔ '+LEVEL[i.min_level]+' و بالاتر';
+const card=i=>{const open=canOpen(i);return '<a class="item'+(open?'':' locked')+'" href="'+ROOT+'item/?id='+i.id+'"><span class="kd">'+esc(KIND[i.kind]||i.kind)+'</span><h3>'+esc(i.title_fa)+'</h3><p>'+esc(i.summary_fa||'')+'</p><span class="lv">'+(open?(i.file_path?'دارای فایل برای دانلود · ':'')+'باز برای شما':lockTxt(i))+'</span></a>';};
+const pickSec=!proPick?'':myBook?'<div class="sec"><h2>«کتاب» انتخابی شما</h2><p>'+esc((books.find(b=>b.id===myBook)||{}).title_fa||'')+'</p><p><a class="btn sm" href="'+ROOT+'item/?id='+myBook+'">باز کردن «کتاب»</a></p><p class="note">انتخاب برای این دورهٔ عضویت ثبت شده است. برای تغییر آن به <a href="'+ROOT+'contact/">پشتیبانی</a> پیام بدهید.</p></div>':
+ '<div class="sec" id="pick"><h2>انتخاب «کتاب»</h2><p>عضویت PRO یک «کتاب» به انتخاب شما دارد که در تمام دورهٔ عضویت برایتان باز می‌ماند. با دقت انتخاب کنید: بعد از ثبت، تغییر فقط از راه پشتیبانی انجام می‌شود.</p>'+(books.length?'<form id="bkf" class="card dk" style="max-width:620px"><label for="bk">«کتاب»</label><select id="bk" required><option value="">یکی را انتخاب کنید…</option>'+books.map(b=>'<option value="'+b.id+'">'+esc(b.title_fa)+'</option>').join('')+'</select><p class="note" id="bkd"></p><button class="btn sm" id="bkb" style="margin-top:12px">ثبت انتخاب</button><div id="bkm" role="status"></div></form>':'<div class="empty">هنوز «کتاب»ی منتشر نشده است.</div>')+'</div>';
+const groups=kinds.map(k=>({k,l:(items||[]).filter(i=>i.kind===k)})).filter(g=>g.l.length);
+$('#root').innerHTML='<p class="kick">داشبورد عضو</p><h1>خوش آمدید</h1><p class="note ltr" style="text-align:start">'+esc(u.email)+'</p>'+
+ (admin?'<p><a class="btn sm" href="'+ROOT+'admin/">صفحهٔ مدیریت</a></p>':'')+renew+
+ '<div class="dash">'+stat('سطح عضویت',cur?LEVEL[lvl]:'—','gd')+stat('وضعیت','<span class="pill '+stCls+'">'+state+'</span>')+
+ stat('تاریخ شروع',cur?dFa(cur.starts_on):'—')+stat('تاریخ پایان',cur?dFa(cur.expires_on)+(days?' <small class="note">('+C.fa(days)+' روز مانده)</small>':''):(last?dFa(last.expires_on):'—'))+'</div>'+
+ (true?'<div class="sec azl"><div><p class="kick">ابزار اعضا</p><h2>آنالیزگر کار و تحصیل در کانادا</h2><p>کار: دستمزد کم، معمول و سقف شغل شما، مالیات و هزینهٔ زندگی. تحصیل: مسیر و مقطع مناسب، شهریه، کار دانشجویی، درآمد پس از فارغ‌التحصیلی و کمبودهای شما. همه با منبع رسمی.</p></div><a class="btn" href="'+ROOT+'analyzer/">شروع بررسی</a></div>':'')+
+ pickSec+'<div class="sec"><h2>کتابخانهٔ شما</h2>'+(groups.length?groups.map(g=>'<h3 style="margin:18px 0 10px">'+esc(KIND[g.k])+'</h3><div class="lib">'+g.l.map(card).join('')+'</div>').join(''):'<div class="empty">هنوز محتوایی منتشر نشده است.</div>')+
+ '<p class="note">محتوای قفل‌شده را می‌بینید تا بدانید هر سطح چه چیزی را باز می‌کند؛ متن و فایل آن فقط برای همان سطح از سرور فرستاده می‌شود.</p></div>'+
+ '<div class="sec"><h2>رویدادها و جلسه‌های آنلاین</h2><div class="empty">هنوز رویدادی اعلام نشده است. تاریخ جلسهٔ گروهی ماهانه همین‌جا و با ایمیل اعلام می‌شود.</div></div>'+
+ '<div class="sec"><h2>سابقهٔ عضویت</h2>'+((ms||[]).length?'<div class="scroll"><table class="stack"><thead><tr><th>سطح</th><th>شروع</th><th>پایان</th><th>مبلغ</th><th>وضعیت</th></tr></thead><tbody>'+
+ ms.map(m=>{const exp=m.expires_on<=t;return '<tr><td data-l="سطح">'+esc(m.plan_id.toUpperCase())+'</td><td data-l="شروع">'+dBoth(m.starts_on)+'</td><td data-l="پایان">'+dBoth(m.expires_on)+'</td><td data-l="مبلغ">'+(m.amount!=null?esc(money(m.amount,m.currency,'fa')):'<span class="note">ثبت نشده</span>')+'</td><td data-l="وضعیت"><span class="pill '+(exp?'ex':m.status==='active'?'':'su')+'">'+(exp?'تمام‌شده':m.status==='active'?'فعال':m.status==='suspended'?'معلق':'بازپرداخت‌شده')+'</span></td></tr>';}).join('')+'</tbody></table></div>':'<div class="empty">سابقه‌ای ثبت نشده است.</div>')+'</div>'+
+ '<div class="sec"><h2>پشتیبانی <a class="btn sm o" href="'+ROOT+'contact/">پیام تازه</a></h2>'+((sup||[]).length?'<table class="stack"><thead><tr><th>تاریخ</th><th>موضوع</th><th>وضعیت</th></tr></thead><tbody>'+sup.map(s=>'<tr><td data-l="تاریخ">'+dFa(s.created_at)+'</td><td data-l="موضوع">'+esc(s.topic)+'</td><td data-l="وضعیت">'+esc({new:'ثبت شد',open:'در حال بررسی',answered:'پاسخ داده شد',closed:'بسته'}[s.status]||s.status)+'</td></tr>').join('')+'</tbody></table>':'<p class="note">پیامی نفرستاده‌اید.</p>')+'</div>'+
+ '<div class="sec"><h2>حساب کاربری</h2><form id="pwf" class="card dk" style="max-width:460px"><label for="p1">رمز عبور تازه</label><input id="p1" type="password" minlength="8" autocomplete="new-password"><button class="btn sm" style="margin-top:12px">تغییر رمز</button><div id="pwm" role="status"></div></form></div>';
+if($('#bkf')){let armed=false;const sel=$('#bk'),btn=$('#bkb'),bm=$('#bkm');
+ sel.onchange=()=>{armed=false;btn.textContent='ثبت انتخاب';bm.className='';bm.textContent='';const b=books.find(x=>String(x.id)===sel.value);$('#bkd').textContent=b?(b.summary_fa||''):'';};
+ $('#bkf').onsubmit=async e=>{e.preventDefault();if(!sel.value)return;
+  if(!armed){armed=true;btn.textContent='بله، همین را ثبت کن';bm.className='msg in';bm.textContent='مطمئن هستید؟ بعد از ثبت، «'+sel.options[sel.selectedIndex].text+'» «کتاب» شما در این دوره می‌شود.';return;}
+  btn.disabled=true;const {data,error}=await sb.rpc('club_choose_book',{p_content:parseInt(sel.value,10)});
+  const t={ok:'ثبت شد. «کتاب» شما باز شد.',already_chosen:'قبلاً یک «کتاب» انتخاب کرده‌اید.',not_pro:'این انتخاب فقط برای عضویت فعال PRO است.',all_books:'عضویت شما همهٔ «کتاب»ها را دارد.',not_book:'این مورد پیدا نشد.'};
+  bm.className='msg '+(data==='ok'?'ok':'er');bm.textContent=error?err(error):(t[data]||String(data));if(data==='ok'||data==='already_chosen')setTimeout(()=>location.reload(),900);else btn.disabled=false;};}
+$('#pwf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('#p1').value});const m=$('#pwm');m.className='msg '+(error?'er':'ok');m.textContent=error?err(error):'رمز تازه ذخیره شد.';};
+})();
+(async()=>{const {sb,ROOT}=C;const {data:s}=await sb.auth.getSession();if(!s.session)return;
+const {data:on}=await sb.rpc('club_has_feature',{f:'job_alerts'});if(on!==true)return;let n=0;
+const t=setInterval(()=>{const r=document.querySelector('#root .dash');if(!r&&++n<100)return;clearInterval(t);if(!r)return;
+r.insertAdjacentHTML('afterend','<div class="sec azl"><div><p class="kick">ابزار اعضا · نسخهٔ آزمایشی (بتا)</p><h2>پروفایل و هشدار شغلی</h2><p>تحصیل، کار و هدف‌تان را ذخیره کنید تا آگهی‌های تازهٔ Job Bank برای شغل و استان‌های شما مرتب بررسی شود؛ با ترجمهٔ فارسی و لینک رسمی هر آگهی.</p></div><a class="btn" href="'+ROOT+'profile/">پروفایل و هشدارها</a></div>');},150);})();
+(async()=>{const {sb,ROOT}=C;const {data:s}=await sb.auth.getSession();if(!s.session)return;
+const {data:on}=await sb.rpc('club_has_feature',{f:'inbox'});if(on!==true)return;
+const faD=x=>String(x).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+document.head.insertAdjacentHTML('beforeend','<style>.ibell{position:relative;font-weight:800}.ibell b{display:inline-block;min-width:20px;padding:0 6px;border-radius:99px;background:#d9534f;color:#fff;font-size:12px;text-align:center;margin-inline-start:4px}.ibell b[hidden]{display:none}.ibtoast{position:fixed;inset-inline-end:16px;top:120px;z-index:50;max-width:340px;background:#141416;color:#f3efe4;border:1px solid var(--gd);border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.4)}.ibtoast button{background:none;border:0;color:inherit;font-size:20px;position:absolute;top:4px;inset-inline-start:8px;cursor:pointer}</style>');
+const nav=document.querySelector('header .nav');let bell=null;
+if(nav){bell=document.createElement('a');bell.className='ibell';bell.href=ROOT+'inbox/';bell.innerHTML='🔔 پیام‌ها<b hidden></b>';const ref=nav.querySelector('[data-auth=in]');nav.insertBefore(bell,ref||null);}
+async function upd(){const {data:n}=await sb.rpc('club_inbox_unread');const c=+n||0;
+ if(bell){const b=bell.querySelector('b');b.hidden=!c;b.textContent=faD(c);bell.setAttribute('aria-label','صندوق پیام'+(c?'، '+faD(c)+' پیام تازه':''));}
+ document.title=document.title.replace(/^\(\S+\) /,'');if(c)document.title='('+faD(c)+') '+document.title;return c;}
+const c=await upd();window.addEventListener('inbox-changed',upd);
+if(/\/dashboard\/$/.test(location.pathname)){let n=0;const t=setInterval(()=>{const r=document.querySelector('#root .dash');if(!r&&++n<100)return;clearInterval(t);if(!r)return;
+ r.insertAdjacentHTML('afterend','<div class="sec azl" id="ibcard"><div><p class="kick">صندوق پیام · نسخهٔ آزمایشی (بتا)</p><h2>'+(c?faD(c)+' پیام تازه برای شما':'صندوق پیام')+'</h2><p>آگهی‌های Job Bank، موقعیت‌های دانشگاهی، بورسیه و فاند، و استادانی که دنبال دانشجو هستند؛ هر کدام با لینک منبع رسمی و تاریخ. فقط خود شما این پیام‌ها را می‌بینید.</p></div><a class="btn" href="'+ROOT+'inbox/">باز کردن صندوق پیام</a></div>');},150);
+ if(c&&localStorage.getItem('ib-toast-n')!==String(c)){localStorage.setItem('ib-toast-n',String(c));const d=document.createElement('div');d.className='ibtoast';d.setAttribute('role','status');
+  d.innerHTML='<button type="button" aria-label="بستن">×</button><b>'+faD(c)+' پیام تازه در صندوق پیام شما</b><p style="margin:6px 0 10px">فرصت‌های تازه‌ای که با پروفایل شما جور است رسیده.</p><a class="btn sm" href="'+ROOT+'inbox/">دیدن پیام‌ها</a>';
+  document.body.appendChild(d);d.querySelector('button').onclick=()=>d.remove();}}
+})();</script>
+</body></html>
