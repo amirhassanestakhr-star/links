@@ -18,16 +18,11 @@
 #consult .hint{display:block;margin-bottom:6px;font-size:14px;opacity:.8}
 #consult .err{display:block;color:var(--er);font-size:14px}
 #consult [aria-invalid=true]{border-color:var(--er)}
-#consult fieldset{border:0;margin:0 0 18px;padding:0}#consult legend{padding:0;margin-bottom:8px;font-weight:700}
-#consult .chips{display:flex;flex-wrap:wrap;gap:8px}
-#consult .chips label{position:relative;margin:0;font-weight:400}
-#consult .chips input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
-#consult .chips span{display:block;padding:9px 16px;border:1px solid var(--gd);border-radius:22px}
-#consult .chips input:checked+span{background:var(--gd);color:var(--fg);font-weight:700}
-#consult .chips input:focus-visible+span{outline:2px solid var(--gd2);outline-offset:2px}
 #consult .ok{display:flex;gap:12px;font-weight:400}
 #consult .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #cf-result{margin:14px 0}#cf-result:empty{margin:0}
+#consult .tell{margin:0 0 14px;padding:12px 16px;border:1px solid var(--gd);border-radius:12px}#consult .tell ul{margin:6px 0 0;padding-inline-start:18px;columns:2;column-gap:20px;font-size:15px}#consult #consent{width:22px;height:22px;min-height:0;flex:none;margin:3px 0 0}#consult h2,#consult .note a{color:#7a5a1e}#consult .note{color:#5b5648}#consult .tell li{margin:2px 0;break-inside:avoid}
+@media(max-width:330px){#consult .tell ul{columns:1}}
 </style>
 <form id="consult" class="card" novalidate>
 <h2>راه تماس</h2>
@@ -37,26 +32,9 @@
 </div>
 <p><label for="email">ایمیل</label><input id="email" required type="email" dir="ltr" maxlength="200" autocomplete="email"><span class="err" id="email-e"></span></p>
 <p><label for="phone">شمارهٔ تماسی که واتساپ و تلگرام دارد</label><span class="hint">با کد کشور بنویسید.</span><input id="phone" required type="tel" dir="ltr" maxlength="25" autocomplete="tel" placeholder="+98 912 000 0000"><span class="err" id="phone-e"></span></p>
-<h2>شرایط شما</h2>
-<div class="two">
-<p><label for="age">سن</label><input id="age" required inputmode="numeric" dir="ltr" maxlength="3" autocomplete="off"><span class="err" id="age-e"></span></p>
-<p><label for="children">تعداد فرزند</label><input id="children" required inputmode="numeric" dir="ltr" maxlength="2" placeholder="0" autocomplete="off"><span class="err" id="children-e"></span></p>
-</div>
-<fieldset><legend>وضعیت تأهل</legend><div class="chips">
-<label><input type="radio" name="marital" id="marital" value="single"><span>مجرد</span></label>
-<label><input type="radio" name="marital" value="married"><span>متأهل</span></label>
-<label><input type="radio" name="marital" value="other"><span>سایر</span></label>
-</div><span class="err" id="marital-e"></span></fieldset>
-<p><label for="experience">شغل و سابقهٔ کار</label><span class="hint">چه کاری کرده‌اید و چند سال؟</span><textarea id="experience" rows="3" required maxlength="1500"></textarea><span class="err" id="experience-e"></span></p>
-<p><label for="situation">شرایط فعلی</label><span class="hint">کشور و شهر، مدرک تحصیلی، سطح زبان و هر چیزی که دانستنش لازم است.</span><textarea id="situation" rows="4" required maxlength="2000"></textarea><span class="err" id="situation-e"></span></p>
-<h2>هدف شما</h2>
-<fieldset><legend>دربارهٔ کدام می‌خواهید صحبت کنیم؟</legend><div class="chips">
-<label><input type="radio" name="goal" id="goal" value="work"><span>کار</span></label>
-<label><input type="radio" name="goal" value="study"><span>تحصیل</span></label>
-<label><input type="radio" name="goal" value="business"><span>کسب‌وکار</span></label>
-<label><input type="radio" name="goal" value="unsure"><span>هنوز مطمئن نیستم</span></label>
-</div><span class="err" id="goal-e"></span></fieldset>
-<p><label for="request">هدف و توضیحات</label><span class="hint">می‌خواهید به چه چیزی برسید و چه سؤالی دارید؟</span><textarea id="request" rows="4" required maxlength="2000"></textarea><span class="err" id="request-e"></span></p>
+<h2>شرایط و هدف شما</h2>
+<div class="tell" id="tell"><b>در توضیحات این‌ها را بنویسید:</b><ul><li>سن</li><li>وضعیت تأهل</li><li>سن همسر و شغل او</li><li>تعداد و سن فرزندان</li><li>تحصیلات</li><li>سطح زبان</li><li>رشتهٔ فعالیت</li><li>تخصص</li><li>سابقهٔ کار</li><li>هدف شما</li></ul></div>
+<p><label for="request">توضیحات</label><textarea id="request" rows="9" required maxlength="2000" aria-describedby="tell"></textarea><span class="err" id="request-e"></span></p>
 <p class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></p>
 <p><label class="ok" for="consent"><input type="checkbox" id="consent" required><span>موافقم که امیر استخری این اطلاعات را نگه دارد و برای مشاورهٔ رایگان و معرفی خدماتش با ایمیل، تلفن، واتساپ یا تلگرام با من تماس بگیرد.</span></label><span class="err" id="consent-e"></span></p>
 <p class="note">شمارهٔ پاسپورت، کارت ملی یا اطلاعات بانکی ننویسید. نوشته‌های شما در پایگاه دادهٔ خصوصی می‌ماند و منتشر یا فروخته نمی‌شود. برای حذف آن، همین فرم را دوباره بفرستید و در توضیحات بنویسید «حذف».</p>
@@ -68,22 +46,16 @@
 <script>
 (()=>{const API="https://lcgdbwjvpyjrhfhwkbgs.supabase.co/rest/v1/links_consult_requests",KEY="sb_publishable_FGnUQ5YhtHX97mZSk3D3vQ_miHDsp15",$=id=>document.getElementById(id),form=$("consult");
 const digits=s=>s.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
-const phone=()=>digits($("phone").value).replace(/[\s().-]/g,"").replace(/^00/,"+"),len=id=>$(id).value.trim().length,whole=id=>{const s=digits($(id).value.trim());return /^[0-9]+$/.test(s)?+s:-1;},choice=n=>(form.querySelector(`[name=${n}]:checked`)||{}).value;
+const phone=()=>digits($("phone").value).replace(/[\s().-]/g,"").replace(/^00/,"+"),len=id=>$(id).value.trim().length;
 const checks={
  first_name:()=>len("first_name")>=2||"نام را بنویسید.",
  last_name:()=>len("last_name")>=2||"نام خانوادگی را بنویسید.",
  email:()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())||"ایمیل کامل نیست. نمونه: name@gmail.com",
  phone:()=>/^\+?[0-9]{8,15}$/.test(phone())||"شماره را با کد کشور بنویسید. نمونه: ‎+989120000000",
- age:()=>whole("age")>=18&&whole("age")<=99||"سن را با عدد بنویسید (۱۸ سال به بالا).",
- children:()=>whole("children")>=0&&whole("children")<=20||"تعداد را با عدد بنویسید. اگر فرزند ندارید، ۰ بنویسید.",
- marital:()=>!!choice("marital")||"یک گزینه را انتخاب کنید.",
- experience:()=>len("experience")>=2||"شغل و سابقهٔ کار را بنویسید. اگر سابقه ندارید، همین را بنویسید.",
- situation:()=>len("situation")>=2||"شرایط فعلی خود را بنویسید.",
- goal:()=>!!choice("goal")||"یک گزینه را انتخاب کنید.",
- request:()=>len("request")>=2||"هدف و توضیحات را بنویسید.",
+ request:()=>len("request")>=20||$("request").value.trim()==="حذف"||"شرایط و هدفتان را در چند جمله بنویسید.",
  consent:()=>$("consent").checked||"برای تماس با شما، این موافقت لازم است."};
 const check=id=>{const m=checks[id](),good=m===true;$(id).setAttribute("aria-invalid",!good);$(id+"-e").textContent=good?"":m;return good;};
-for(const id in checks)(id==="goal"||id==="marital"?$(id).closest("fieldset"):$(id)).addEventListener("input",()=>$(id).getAttribute("aria-invalid")==="true"&&check(id));
+for(const id in checks)$(id).addEventListener("input",()=>$(id).getAttribute("aria-invalid")==="true"&&check(id));
 const tell=(t,cls)=>{const r=$("cf-result");r.className="msg "+(cls||"");r.textContent=t;};
 const done=()=>{form.reset();form.hidden=true;tell("درخواست شما ثبت شد. شرایطتان را می‌خوانیم و به شما اطلاع می‌دهیم. لینک جلسه برایتان ارسال می‌شود.","ok");$("cf-result").focus();};
 form.addEventListener("submit",async ev=>{ev.preventDefault();tell("");
@@ -92,7 +64,7 @@ form.addEventListener("submit",async ev=>{ev.preventDefault();tell("");
  $("send").disabled=true;
  try{const v=id=>$(id).value.trim();
   const res=await fetch(API,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},
-   body:JSON.stringify({first_name:v("first_name"),last_name:v("last_name"),email:v("email"),phone:phone(),age:whole("age"),children:whole("children"),marital:choice("marital"),experience:v("experience"),situation:v("situation"),goal:choice("goal"),request:v("request"),lang:"fa",consent:true})});
+   body:JSON.stringify({first_name:v("first_name"),last_name:v("last_name"),email:v("email"),phone:phone(),request:v("request"),lang:"fa",consent:true})});
   if(res.ok)done();
   else if((await res.text()).includes("too_many_requests"))tell("درخواست‌های زیادی ثبت شده است. لطفاً فردا دوباره امتحان کنید.","er");
   else throw 0;
