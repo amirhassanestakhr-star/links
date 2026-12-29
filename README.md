@@ -1,4 +1,4 @@
-# سایت آکادمی آموزشی امیر استخری
+# سایت آکادمی اطلاع‌رسانی امیر استخری
 
 آدرس: https://amirhassanestakhr-star.github.io/links/
 فرم مشاوره‌ی رایگان: https://amirhassanestakhr-star.github.io/links/consult/
