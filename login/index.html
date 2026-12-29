@@ -13,7 +13,7 @@
 <form id="f" class="card" novalidate><label for="em">ایمیل</label><input id="em" name="em" type="email" dir="ltr" autocomplete="email" required>
 <div id="pwb"><label for="pw">رمز عبور</label><input id="pw" name="pw" type="password" autocomplete="current-password" minlength="8" required></div>
 <button class="btn" type="submit" style="margin-top:16px;width:100%" id="go">ورود</button><div id="msg" role="status"></div>
-<p class="note" id="hint">حساب را با همان ایمیلی بسازید که در درخواست عضویت نوشته‌اید تا عضویت به آن وصل شود.</p></form>
+<p class="note" id="hint">ساخت حساب برای همه باز است. نسخه‌ی کامل آنالیزگر جداگانه و بعد از تأیید پرداخت باز می‌شود.</p></form>
 <form id="np" class="card" hidden novalidate><h2>رمز عبور تازه</h2><label for="np1">رمز تازه (دست‌کم ۸ حرف)</label><input id="np1" type="password" minlength="8" autocomplete="new-password">
 <button class="btn" type="submit" style="margin-top:16px">ذخیرهٔ رمز</button><div id="npm" role="status"></div></form></div></section></main>
 <footer class="foot"><div class="w"><div><b>آکادمی آموزشی امیر استخری</b> · آموزش کار، تحصیل و کسب‌وکار در کانادا<br>آکادمی آموزشی امیر استخری یک مجموعهٔ آموزشی خصوصی است، نه مدرسه، کالج یا دانشگاه رسمی، و مدرک رسمی صادر نمی‌کند.<br>این آکادمی خدمات مهاجرتی، حقوقی، مالیاتی، حسابداری یا مشاورهٔ سرمایه‌گذاری ارائه نمی‌دهد و شغل یا نتیجه‌ای را تضمین نمی‌کند.</div><div><a href="../legal/">قوانین و حریم خصوصی</a> · <a href="../contact/">پشتیبانی</a> · <a class="ltr" dir="ltr" href="mailto:infocanada.support@gmail.com">infocanada.support@gmail.com</a> · <a href="#" data-cookie-settings>تنظیمات کوکی</a></div></div></footer>
@@ -29,9 +29,15 @@ $('#f').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=
  let r;
  if(mode==='in'){r=await sb.auth.signInWithPassword({email:em,password:pw});if(!r.error){location.href=next;return;}}
  else if(mode==='up'){if(pw.length<8){m.className='msg er';m.textContent='رمز عبور باید دست‌کم ۸ حرف باشد.';return;}
-  r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:ROOT+'login/'}});
-  if(r.error&&/invite_only|database error|saving new user/i.test(r.error.message||'')){m.className='msg er';m.textContent='ساخت حساب فقط با دعوت است. برای شروع: ';const k=document.createElement('a');k.href=ROOT+'my-job/';k.textContent='دیدن درآمد شغل من';m.append(k);return;}
-  if(!r.error){m.className='msg ok';m.textContent=r.data.session?'حساب ساخته شد.':'حساب ساخته شد. لینک تأیید به ایمیل شما فرستاده شد؛ آن را باز کنید و بعد وارد شوید (پوشهٔ Spam را هم ببینید).';if(r.data.session)location.href=next;return;}}
+  let a;try{a=await fetch('https://lcgdbwjvpyjrhfhwkbgs.supabase.co/functions/v1/open-account',{method:'POST',signal:AbortSignal.timeout?AbortSignal.timeout(25000):undefined,headers:{apikey:'sb_publishable_FGnUQ5YhtHX97mZSk3D3vQ_miHDsp15','Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw})});}catch{}
+  const bad=x=>{m.className='msg er';m.textContent=x;};
+  if(!a||a.status>=500)return bad('حساب ساخته نشد. اینترنت خود را بررسی کنید و دوباره بزنید.');
+  if(a.status===429)return bad('الان درخواست‌ها زیاد است. کمی بعد دوباره امتحان کنید.');
+  if(a.status===400)return bad('ایمیل یا رمز عبور درست نیست. رمز باید دست‌کم ۸ حرف باشد.');
+  // 409 = the account exists: the same password signs in, so a retry after a dropped connection also works
+  r=await sb.auth.signInWithPassword({email:em,password:pw});
+  if(!r.error){m.className='msg ok';m.textContent='حساب ساخته شد.';location.href=next;return;}
+  if(a.status===409)return bad('با این ایمیل قبلاً حساب ساخته شده است. از بخش «ورود» وارد شوید.');}
  else{r=await sb.auth.resetPasswordForEmail(em,{redirectTo:ROOT+'login/?reset=1'});if(!r.error){m.className='msg ok';m.textContent='اگر حسابی با این ایمیل باشد، لینک تغییر رمز فرستاده شد.';return;}}
  m.className='msg er';m.textContent=err(r.error);};
 $('#np').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.updateUser({password:$('#np1').value});const m=$('#npm');
