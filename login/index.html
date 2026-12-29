@@ -13,7 +13,7 @@
 <form id="f" class="card" novalidate><label for="em">ایمیل</label><input id="em" name="em" type="email" dir="ltr" autocomplete="email" required>
 <div id="pwb"><label for="pw">رمز عبور</label><input id="pw" name="pw" type="password" autocomplete="current-password" minlength="8" required></div>
 <button class="btn" type="submit" style="margin-top:16px;width:100%" id="go">ورود</button><div id="msg" role="status"></div>
-<p class="note" id="hint">ساخت حساب برای همه باز است. نسخه‌ی کامل آنالیزگر جداگانه و بعد از تأیید پرداخت باز می‌شود.</p></form>
+<p class="note" id="hint">ساخت حساب برای همه باز است. بعد از آن درخواست نسخه‌ی کامل را می‌فرستید و مراحل پرداخت را برایتان می‌فرستیم. نسخه‌ی کامل بعد از تأیید پرداخت باز می‌شود.</p></form>
 <form id="np" class="card" hidden novalidate><h2>رمز عبور تازه</h2><label for="np1">رمز تازه (دست‌کم ۸ حرف)</label><input id="np1" type="password" minlength="8" autocomplete="new-password">
 <button class="btn" type="submit" style="margin-top:16px">ذخیرهٔ رمز</button><div id="npm" role="status"></div></form></div></section></main>
 <footer class="foot"><div class="w"><div><b>آکادمی آموزشی امیر استخری</b> · آموزش کار، تحصیل و کسب‌وکار در کانادا<br>آکادمی آموزشی امیر استخری یک مجموعهٔ آموزشی خصوصی است، نه مدرسه، کالج یا دانشگاه رسمی، و مدرک رسمی صادر نمی‌کند.<br>این آکادمی خدمات مهاجرتی، حقوقی، مالیاتی، حسابداری یا مشاورهٔ سرمایه‌گذاری ارائه نمی‌دهد و شغل یا نتیجه‌ای را تضمین نمی‌کند.</div><div><a href="../legal/">قوانین و حریم خصوصی</a> · <a href="../contact/">پشتیبانی</a> · <a class="ltr" dir="ltr" href="mailto:infocanada.support@gmail.com">infocanada.support@gmail.com</a> · <a href="#" data-cookie-settings>تنظیمات کوکی</a></div></div></footer>
@@ -36,7 +36,9 @@ $('#f').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim(),pw=
   if(a.status===400)return bad('ایمیل یا رمز عبور درست نیست. رمز باید دست‌کم ۸ حرف باشد.');
   // 409 = the account exists: the same password signs in, so a retry after a dropped connection also works
   r=await sb.auth.signInWithPassword({email:em,password:pw});
-  if(!r.error){m.className='msg ok';m.textContent='حساب ساخته شد.';location.href=next;return;}
+  if(!r.error){m.className='msg ok';if(q.get('next')){m.textContent='حساب ساخته شد.';location.href=next;return;}
+   // a new account goes straight to the request form, so the request reaches /admin/
+   m.textContent='حساب ساخته شد. حالا شغلتان را پیدا کنید و درخواست نسخه‌ی کامل را بفرستید.';setTimeout(()=>location.href=ROOT+'my-job/',2500);return;}
   if(a.status===409)return bad('با این ایمیل قبلاً حساب ساخته شده است. از بخش «ورود» وارد شوید.');}
  else{r=await sb.auth.resetPasswordForEmail(em,{redirectTo:ROOT+'login/?reset=1'});if(!r.error){m.className='msg ok';m.textContent='اگر حسابی با این ایمیل باشد، لینک تغییر رمز فرستاده شد.';return;}}
  m.className='msg er';m.textContent=err(r.error);};

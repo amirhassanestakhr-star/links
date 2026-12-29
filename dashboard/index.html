@@ -21,7 +21,7 @@ const t=today();const act=(ms||[]).filter(m=>m.status==='active'&&m.starts_on<=t
 const cur=act[0];const last=(ms||[])[0];
 const days=cur?Math.round((new Date(cur.expires_on+'T12:00:00')-new Date(t+'T12:00:00'))/864e5):0;
 let state,stCls;if(cur){state='فعال';stCls='';}else if(last&&last.expires_on<=t){state='منقضی شده';stCls='ex';}else if(last&&last.status!=='active'){state=last.status==='suspended'?'معلق':'بازپرداخت‌شده';stCls='su';}else{state='بدون عضویت';stCls='su';}
-const renew=(!cur||days<=30)?'<div class="msg in"><b>'+(cur?'عضویت شما '+C.fa(days)+' روز دیگر تمام می‌شود.':(last?'عضویت شما تمام شده است و محتوای ویژه بسته است.':'هنوز عضویت فعالی ندارید.'))+'</b> برای '+(last?'تمدید':'عضویت')+' <a href="'+ROOT+'#request">درخواست بدهید</a>؛ سابقهٔ شما محفوظ است.</div>':'';
+const renew=(!cur||days<=30)?'<div class="msg in"><b>'+(cur?'عضویت شما '+C.fa(days)+' روز دیگر تمام می‌شود.':(last?'عضویت شما تمام شده است و محتوای ویژه بسته است.':'هنوز عضویت فعالی ندارید.'))+'</b> برای نسخه‌ی کامل آنالیزگر، شغلتان را پیدا کنید و <a href="'+ROOT+'my-job/">درخواست بفرستید</a>؛ سابقهٔ شما محفوظ است.</div>':'';
 const stat=(k,v,c)=>'<div class="stat"><div class="k">'+k+'</div><div class="v '+(c||'')+'">'+v+'</div></div>';
 const kinds=['job_update','opportunity','report','case_study','interview','newsletter','toolkit','book','session','executive'];
 const books=(items||[]).filter(i=>i.kind==='book');const proPick=lvl===2&&!admin;
