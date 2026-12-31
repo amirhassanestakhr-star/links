@@ -1,1 +1,93 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../my-job/"><title>آنالیزگر کار و تحصیل</title></head><body><p><a href="../my-job/">آنالیزگر کار و تحصیل</a></p></body></html>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>درخواست مشاوره | آکادمی اطلاع‌رسانی امیر استخری</title><meta name="description" content="فرم درخواست مشاوره درباره‌ی کار، تحصیل یا کسب‌وکار در کانادا.">
+<link rel="canonical" href="https://amirestakhricanada.github.io/consult/">
+
+<link rel="stylesheet" href="../assets/club.css">
+<script src="../assets/supabase-2.120.0.js"></script><script src="../assets/club.js"></script>
+<script src="../assets/consent.js" data-ga="GTM-W5NKZVNZ" data-root="../"></script>
+</head><body>
+
+<header class="top"><div class="w"><a class="brand" href="../"><b>آکادمی اطلاع‌رسانی امیر استخری</b><small>اطلاعات تخصصی در رابطه با کار و تحصیل در کانادا</small></a><nav class="nav"><a href="../jobs/">درآمد شغل‌ها</a><a href="../contact/">پشتیبانی</a><a href="../legal/">قوانین</a><a href="../dashboard/" data-auth="in" hidden>داشبورد من</a><a href="#" id="signout" data-auth="in" hidden>خروج</a><a href="../login/" data-auth="out" class="cta">ورود / ساخت حساب</a><a href="../en/" lang="en">EN</a></nav></div></header>
+<main id="main"><section class="band"><div class="w" style="max-width:760px"><h1>درخواست مشاوره</h1>
+<p class="lead">برای درخواست مشاوره، حساب بسازید و این فرم را پر کنید. شرایطتان را می‌خوانیم و برای هماهنگی جلسه با شما تماس می‌گیریم. موضوع مشاوره: شناخت توانایی‌ها و فرصت‌های کار، تحصیل یا کسب‌وکار در کانادا. این مشاوره مهاجرتی نیست.</p>
+<style>
+#consult h2{margin:22px 0 10px;font-size:18px;color:var(--gd2)}#consult h2:first-child{margin-top:4px}
+#consult p{margin:0 0 14px}#consult label{display:block;margin-bottom:4px;font-weight:700}
+#consult .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){#consult .two{grid-template-columns:1fr;gap:0}}
+#consult .hint{display:block;margin-bottom:6px;font-size:14px;opacity:.8}
+#consult .err{display:block;color:var(--er);font-size:14px}
+#consult [aria-invalid=true]{border-color:var(--er)}
+#consult .ok{display:flex;gap:12px;font-weight:400}
+#consult .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cf-result{margin:14px 0}#cf-result:empty{margin:0}
+#consult .tell{margin:0 0 14px;padding:12px 16px;border:1px solid var(--gd);border-radius:12px}#consult .tell ul{margin:6px 0 0;padding-inline-start:18px;columns:2;column-gap:20px;font-size:15px}#consult #consent{width:22px;height:22px;min-height:0;flex:none;margin:3px 0 0}#consult h2,#consult .note a{color:#7a5a1e}#consult .note{color:#5b5648}#consult .tell li{margin:2px 0;break-inside:avoid}
+@media(max-width:330px){#consult .tell ul{columns:1}}
+</style>
+<form id="consult" class="card" novalidate>
+<div id="acc"><h2>ساخت حساب</h2>
+<p class="note">قبلاً حساب ساخته‌اید؟ <a href="../login/?next=%2Fconsult%2F" id="has">وارد شوید</a></p></div>
+<p class="note" id="who" hidden></p>
+<div class="two">
+<p><label for="first_name">نام</label><input id="first_name" required maxlength="60" autocomplete="given-name"><span class="err" id="first_name-e"></span></p>
+<p><label for="last_name">نام خانوادگی</label><input id="last_name" required maxlength="60" autocomplete="family-name"><span class="err" id="last_name-e"></span></p>
+</div>
+<p><label for="email">ایمیل</label><input id="email" required type="email" dir="ltr" maxlength="200" autocomplete="email"><span class="err" id="email-e"></span></p>
+<p id="pwp"><label for="password">رمز عبور حساب</label><span class="hint">دست‌کم ۸ حرف یا عدد. آن را نگه دارید.</span><input id="password" required type="password" dir="ltr" minlength="8" maxlength="72" autocomplete="new-password"><span class="err" id="password-e"></span></p>
+<p><label for="phone">شمارهٔ تماسی که واتساپ و تلگرام دارد</label><span class="hint">با کد کشور بنویسید.</span><input id="phone" required type="tel" dir="ltr" maxlength="25" autocomplete="tel" placeholder="+98 912 000 0000"><span class="err" id="phone-e"></span></p>
+<h2>شرایط و هدف شما</h2>
+<div class="tell" id="tell"><b>در توضیحات این‌ها را بنویسید:</b><ul><li>سن</li><li>وضعیت تأهل</li><li>سن همسر و شغل او</li><li>تعداد و سن فرزندان</li><li>تحصیلات</li><li>سطح زبان</li><li>رشتهٔ فعالیت</li><li>تخصص</li><li>سابقهٔ کار</li><li>هدف شما</li></ul></div>
+<p><label for="request">توضیحات</label><textarea id="request" rows="9" required maxlength="4000" aria-describedby="tell"></textarea><span class="err" id="request-e"></span></p>
+<p class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" tabindex="-1" autocomplete="off"></p>
+<p><label class="ok" for="consent"><input type="checkbox" id="consent" required><span>موافقم که امیر استخری این اطلاعات را نگه دارد و برای مشاوره و معرفی خدماتش با ایمیل، تلفن، واتساپ یا تلگرام با من تماس بگیرد.</span></label><span class="err" id="consent-e"></span></p>
+<p class="note">شمارهٔ پاسپورت، کارت ملی یا اطلاعات بانکی ننویسید. نوشته‌های شما در پایگاه دادهٔ خصوصی می‌ماند و منتشر یا فروخته نمی‌شود. برای حذف آن، همین فرم را دوباره بفرستید و در توضیحات بنویسید «حذف».</p>
+<button class="btn" type="submit" id="send">ساخت حساب و ارسال درخواست</button>
+</form>
+<p id="cf-result" role="status" tabindex="-1"></p>
+<p class="note">می‌خواهید قبل از جلسه شرایطتان را ببینید؟ <a href="../my-job/">آنالیزگر کار و تحصیل</a> · <a href="../legal/#privacy">حریم خصوصی</a></p></div></section></main>
+<footer class="foot"><div class="w"><div><b>آکادمی اطلاع‌رسانی امیر استخری</b> · اطلاعات تخصصی در رابطه با کار و تحصیل در کانادا<br>آکادمی اطلاع‌رسانی امیر استخری یک مجموعهٔ خصوصی اطلاع‌رسانی است، نه مدرسه، کالج یا دانشگاه رسمی، و مدرک رسمی صادر نمی‌کند.<br>این آکادمی خدمات مهاجرتی، حقوقی، مالیاتی، حسابداری یا مشاورهٔ سرمایه‌گذاری ارائه نمی‌دهد و شغل یا نتیجه‌ای را تضمین نمی‌کند.</div><div><a href="../legal/">قوانین و حریم خصوصی</a> · <a href="../contact/">پشتیبانی</a> · <a class="ltr" dir="ltr" href="mailto:infocanada.support@gmail.com">infocanada.support@gmail.com</a> · <a href="#" data-cookie-settings>تنظیمات کوکی</a></div></div></footer>
+
+<script>
+const FN="https://lcgdbwjvpyjrhfhwkbgs.supabase.co/functions/v1/consult-account";
+(()=>{const API="https://lcgdbwjvpyjrhfhwkbgs.supabase.co/rest/v1/links_consult_requests",KEY="sb_publishable_FGnUQ5YhtHX97mZSk3D3vQ_miHDsp15",$=id=>document.getElementById(id),form=$("consult");
+let me=null;$("has").href=C.ROOT+"login/?next="+encodeURIComponent(location.pathname);
+const signedIn=u=>{me=u;$("acc").hidden=$("pwp").hidden=true;$("who").hidden=false;$("who").textContent="با حساب "+u.email+" وارد شده‌اید.";$("email").value=u.email;$("email").readOnly=true;$("send").textContent="ارسال درخواست مشاوره";};
+C.user().then(u=>{if(u)signedIn(u);});
+const digits=s=>s.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const phone=()=>digits($("phone").value).replace(/[\s().-]/g,"").replace(/^00/,"+"),len=id=>$(id).value.trim().length;
+const checks={
+ first_name:()=>len("first_name")>=2||"نام را بنویسید.",
+ last_name:()=>len("last_name")>=2||"نام خانوادگی را بنویسید.",
+ email:()=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($("email").value.trim())||"ایمیل کامل نیست. نمونه: name@gmail.com",
+ password:()=>!!me||len("password")>=8||"رمز عبور باید دست‌کم ۸ حرف باشد.",
+ phone:()=>/^\+?[0-9]{8,15}$/.test(phone())||"شماره را با کد کشور بنویسید. نمونه: ‎+989120000000",
+ request:()=>len("request")>=20||$("request").value.trim()==="حذف"||"شرایط و هدفتان را در چند جمله بنویسید.",
+ consent:()=>$("consent").checked||"برای تماس با شما، این موافقت لازم است."};
+const check=id=>{const m=checks[id](),good=m===true;$(id).setAttribute("aria-invalid",!good);$(id+"-e").textContent=good?"":m;return good;};
+for(const id in checks)$(id).addEventListener("input",()=>$(id).getAttribute("aria-invalid")==="true"&&check(id));
+const tell=(t,cls)=>{const r=$("cf-result");r.className="msg "+(cls||"");r.textContent=t;};
+const done=()=>{form.reset();form.hidden=true;tell("درخواست شما ثبت شد. شرایطتان را می‌خوانیم و به شما اطلاع می‌دهیم. لینک جلسه برایتان ارسال می‌شود.","ok");$("cf-result").focus();};
+form.addEventListener("submit",async ev=>{ev.preventDefault();tell("");
+ const bad=Object.keys(checks).filter(id=>!check(id));if(bad.length)return $(bad[0]).focus();
+ if($("website").value)return done();
+ $("send").disabled=true;
+ try{const v=id=>$(id).value.trim();
+  if(!me){const email=v("email").toLowerCase(),password=$("password").value;
+   const a=await fetch(FN,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password,first_name:v("first_name"),last_name:v("last_name"),phone:phone(),request:v("request"),lang:"fa",consent:true})});
+   if(a.status===429){tell("درخواست‌های زیادی ثبت شده است. لطفاً یک ساعت دیگر دوباره امتحان کنید.","er");$("send").disabled=false;return;}
+   if(!a.ok&&a.status!==409)throw 0;
+   // 409 = the account exists: the same password signs in, so a retry after a dropped connection also works
+   const s=await C.sb.auth.signInWithPassword({email,password});
+   if(s.error){if(a.status===409){tell("با این ایمیل قبلاً حساب ساخته شده است. با همان رمز وارد شوید یا رمز را درست بنویسید.","er");$("password").focus();$("send").disabled=false;return;}throw 0;}
+   signedIn(s.data.user);C.navState();if(a.status===201){done();$("send").disabled=false;return;}}
+  const tk=(await C.sb.auth.getSession()).data.session;if(!tk)throw 0;
+  const res=await fetch(API,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{apikey:KEY,Authorization:"Bearer "+tk.access_token,"Content-Type":"application/json",Prefer:"return=minimal"},
+   body:JSON.stringify({first_name:v("first_name"),last_name:v("last_name"),email:v("email"),phone:phone(),request:v("request"),lang:"fa",consent:true})});
+  if(res.ok)done();
+  else if((await res.text()).includes("too_many_requests"))tell("درخواست‌های زیادی ثبت شده است. لطفاً فردا دوباره امتحان کنید.","er");
+  else throw 0;
+ }catch(e){tell("ارسال نشد و نوشته‌هایتان سر جایش است. دوباره امتحان کنید یا به ‎infocanada.support@gmail.com ایمیل بزنید.","er");}
+ $("send").disabled=false;});
+})();</script>
+</body></html>
