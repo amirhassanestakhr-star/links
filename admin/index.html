@@ -15,7 +15,7 @@
 const u=await requireUser();if(!u)return;const R=$('#root');
 if(!(await isAdmin())){R.innerHTML='<p class="msg er">این صفحه فقط برای مدیر است.</p>';return;}
 R.innerHTML='<p class="kick">مدیریت آکادمی</p><h1>صفحهٔ مدیریت</h1><div class="tabs" role="tablist">'+
- [['fr','درخواست نسخه‌ی کامل'],['fc','مشاوره‌های قبلی'],['ax','دسترسی آنالیزگر'],['rq','درخواست‌های عضویت'],['az','گزارش‌های آنالیزگر'],['mb','اعضا'],['pr','قیمت‌ها و نرخ'],['ct','محتوا'],['sp','پشتیبانی']].map((t,i)=>'<button role="tab" data-t="'+t[0]+'" aria-selected="'+(i===0)+'">'+t[1]+'</button>').join('')+
+ [['fr','درخواست نسخه‌ی کامل'],['fc','درخواست مشاوره'],['ax','دسترسی آنالیزگر'],['rq','درخواست‌های عضویت'],['az','گزارش‌های آنالیزگر'],['mb','اعضا'],['pr','قیمت‌ها و نرخ'],['ct','محتوا'],['sp','پشتیبانی']].map((t,i)=>'<button role="tab" data-t="'+t[0]+'" aria-selected="'+(i===0)+'">'+t[1]+'</button>').join('')+
  '</div><div id="pane"></div>';
 const P=()=>$('#pane');const msg=(ok,t)=>'<div class="msg '+(ok?'ok':'er')+'">'+esc(t)+'</div>';
 const plans=(await sb.from('club_plans').select('*').order('level')).data||[];
@@ -50,7 +50,7 @@ async fr(){const {data,error}=await sb.from('club_full_requests').select('*').or
 async fc(){const {data,error}=await sb.from('links_consult_requests').select('*').order('created_at',{ascending:false}).limit(1000);
  if(error){P().innerHTML=msg(0,error.message);return;}
  const all=data||[],ST={new:'تازه',contacted:'تماس گرفته شد',closed:'تمام شد'},GO={work:'کار',study:'تحصیل',business:'کسب‌وکار',unsure:'هنوز مطمئن نیست'},MA={single:'مجرد',married:'متأهل',other:'سایر'};
- P().innerHTML='<div class="card"><h2>مشاوره‌های قبلی</h2><p class="note">فرم مشاوره دیگر روی سایت نیست؛ درخواست‌های قبلی اینجا می‌ماند. بعد از تماس، وضعیت را عوض کنید تا از فهرست «تازه» بیرون برود.</p><div class="row"><select id="fcs" aria-label="وضعیت">'+Object.keys(ST).map(k=>'<option value="'+k+'">'+ST[k]+' ('+C.fa(all.filter(r=>r.status===k).length)+')</option>').join('')+'<option value="">همه ('+C.fa(all.length)+')</option></select><input id="fcq" placeholder="جستجوی نام، ایمیل یا شماره" aria-label="جستجو"></div><div id="fcl"></div></div>';
+ P().innerHTML='<div class="card"><h2>درخواست مشاوره</h2><p class="note">درخواست‌های فرم مشاوره، تازه و قبلی، اینجاست. بعد از تماس، وضعیت را عوض کنید تا از فهرست «تازه» بیرون برود.</p><div class="row"><select id="fcs" aria-label="وضعیت">'+Object.keys(ST).map(k=>'<option value="'+k+'">'+ST[k]+' ('+C.fa(all.filter(r=>r.status===k).length)+')</option>').join('')+'<option value="">همه ('+C.fa(all.length)+')</option></select><input id="fcq" placeholder="جستجوی نام، ایمیل یا شماره" aria-label="جستجو"></div><div id="fcl"></div></div>';
  const line=(l,v)=>v===null||v===undefined||v===''?'':'<p style="margin:6px 0;white-space:pre-wrap"><b>'+l+':</b> '+esc(v)+'</p>';
  const draw=()=>{const s=$('#fcs').value,q=$('#fcq').value.trim().toLowerCase(),rows=all.filter(r=>(!s||r.status===s)&&(!q||(r.first_name+' '+r.last_name+' '+r.email+' '+r.phone).toLowerCase().includes(q)));
   $('#fcl').innerHTML=rows.length?rows.map(r=>{const n=String(r.phone).replace(/^00/,'').replace(/\D/g,'');return '<article style="border-top:1px solid var(--ln);padding:16px 0"><h3 style="margin:0">'+esc(r.first_name+' '+r.last_name)+'</h3><p class="note" style="margin:2px 0 8px">'+dFa(r.created_at)+' · '+[GO[r.goal],r.age?C.fa(r.age)+' ساله':'',MA[r.marital],r.children===null||r.children===undefined?'':(r.children?C.fa(r.children)+' فرزند':'بدون فرزند')].filter(Boolean).join(' · ')+'</p>'+
